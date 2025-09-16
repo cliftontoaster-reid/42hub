@@ -42,16 +42,6 @@ jobs:
           # install nextest (cargo subcommand)
           cargo install cargo-nextest --locked || true
 
-      - name: Create nextest config to emit JUnit
-        run: |
-          mkdir -p .config
-          cat > .config/nextest.toml <<'EOF'
-          [profile.ci.junit]
-          path = "junit.xml"
-          store-success-output = false
-          store-failure-output = true
-          EOF
-
       - name: Run tests with cargo-nextest
         id: nextest
         continue-on-error: true
