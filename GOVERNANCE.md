@@ -11,7 +11,7 @@ To begin this document, we will define the multiple roles that exist in the 42Hu
 
 The TSC is responsible for the overall technical direction of the 42Hub project.
 
- The TSC is composed exclusively of highly trusted individuals who are appointed and may be removed solely by the project founder. The project founder retains exclusive authority to select (and, if necessary, replace) TSC members, ensuring that only trustworthy and qualified people serve in this role.
+The TSC is composed exclusively of highly trusted individuals who are appointed and may be removed solely by the project founder. The project founder retains exclusive authority to select (and, if necessary, replace) TSC members, ensuring that only trustworthy and qualified people serve in this role.
 
 Their responsibilities include:
 
@@ -382,6 +382,6 @@ We invite all interested parties to participate in this endeavor—whether throu
 
 ---
 
-> *This document is a living document and may be updated as the 42Hub project evolves. Community feedback is welcome to ensure it remains relevant and effective.*
+> _This document is a living document and may be updated as the 42Hub project evolves. Community feedback is welcome to ensure it remains relevant and effective._
 >
 > Happy coding, 42 students! 🚀

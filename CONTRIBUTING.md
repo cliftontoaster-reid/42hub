@@ -170,10 +170,10 @@ git checkout -b fix/bug-description
 pub struct UserProfile {
     /// Unique identifier for the user
     pub user_id: i64,
-    
+
     /// Display name (max 100 characters)
     pub display_name: String,
-    
+
     /// Optional profile settings
     pub settings: Option<ProfileSettings>,
 }
@@ -223,13 +223,13 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 pub struct CalendarConfig {
     /// User credentials for 42 API
     pub credentials: ApiCredentials,
-    
+
     /// Calendar service configuration
     pub calendar: CalendarService,
-    
+
     /// Sync parameters
     pub sync_params: SyncParameters,
-    
+
     /// Optional advanced settings
     pub advanced: Option<AdvancedSettings>,
 }
@@ -369,4 +369,4 @@ Happy coding, 42 students! 🚀
 
 ---
 
-*This document is a living guide and may be updated as the project evolves. Please check back regularly for updates, and don't hesitate to suggest improvements.*
+_This document is a living guide and may be updated as the project evolves. Please check back regularly for updates, and don't hesitate to suggest improvements._
