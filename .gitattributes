@@ -1,0 +1,39 @@
+# Normalize line endings to LF for text files (matches rustfmt expectations)
+* text=auto eol=lf
+
+# Ensure Rust source files use LF
+*.rs text eol=lf
+
+# Mark common text formats explicitly
+*.md text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# Scripts should be treated as text and preserve LF; also keep executable bit
+*.sh text eol=lf
+*.py text eol=lf
+*.pl text eol=lf
+*.ps1 text eol=lf
+
+# Binary files — do not perform EOL normalization
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+
+# Lockfiles are plain text but often platform-specific; keep them text with LF
+Cargo.lock text eol=lf
+
+# Executables: don't modify or attempt to normalize
+*.exe binary
+*.dll binary
+*.so binary
+
+# Preserve symlinks (Git handles symlinks natively)
+/.github/** text eol=lf
+
+# End of file

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Install Rust toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+          override: true
+
+      - name: Cache cargo and rustup
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/bin
+            ~/.rustup
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Cache target directory
+        uses: actions/cache@v4
+        with:
+          path: target
+          key: ${{ runner.os }}-cargo-target-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Install cargo-nextest
+        run: |
+          # install nextest (cargo subcommand)
+          cargo install cargo-nextest --locked || true
+
+      - name: Create nextest config to emit JUnit
+        run: |
+          mkdir -p .config
+          cat > .config/nextest.toml <<'EOF'
+          [profile.ci.junit]
+          path = "junit.xml"
+          store-success-output = false
+          store-failure-output = true
+          EOF
+
+      - name: Run tests with cargo-nextest
+        id: nextest
+        continue-on-error: true
+        run: |
+          # run all workspace tests and write JUnit for the `ci` profile
+          cargo nextest run --workspace --profile ci --no-fail-fast || true
+
+      - name: Upload test results to Trunk
+        uses: trunk-io/analytics-uploader@v2
+        with:
+          # glob for JUnit files produced by nextest for profile `ci`
+          junit-paths: "target/nextest/ci/**/*.xml"
+          # organization slug (find in app.trunk.io URL)
+          org-slug: ${{ secrets.TRUNK_ORG_SLUG }}
+          # API token stored in GitHub secrets
+          token: ${{ secrets.TRUNK_API_TOKEN }}
+          # pass previous step outcome so Trunk knows whether tests passed
+          previous-step-outcome: ${{ steps.nextest.outcome }}

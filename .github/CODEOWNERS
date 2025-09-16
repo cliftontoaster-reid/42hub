@@ -1,0 +1,9 @@
+# Code owners for the repository. Replace or add teams/users as appropriate
+
+# Default owner for the whole repository
+
+*       @cliftontoaster-reid
+
+# Owners for the crates directory
+
+/crates/    @cliftontoaster-reid

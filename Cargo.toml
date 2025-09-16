@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["crates/school42"]
+
+[workspace.package]
+authors = ["Clifton Toaster Reid <clifton.toaster.reid@proton.me>"]
+repository = "https://github.com/cliftontoaster-reid/42hub"
+edition = "2024"
